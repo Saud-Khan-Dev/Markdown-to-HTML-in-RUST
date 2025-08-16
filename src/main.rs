@@ -31,8 +31,6 @@ fn render_html_page(content: &str) -> Markup {
 fn main() {
     let args = Args::parse();
     let mut markdown_input = fs::read_to_string(args.input).expect("Unable to read from Markdown");
-    let extension = "html";
-     markdown_input.push_str(extension);
     let mut options = Options::empty();
     options.insert(Options::ENABLE_STRIKETHROUGH);
     let parser = MarkdownParser::new_ext(&markdown_input, options);
